@@ -1,0 +1,209 @@
+{
+  "media": {
+    "input": "media",
+    "output": "/seo-yoon-archive/media",
+    "categories": [
+      "image"
+    ],
+    "rename": "safe"
+  },
+  "content": [
+    {
+      "name": "stories",
+      "label": "Relatos publicados — guardar hace público el contenido",
+      "type": "file",
+      "path": "data/stories.json",
+      "format": "json",
+      "list": true,
+      "fields": [
+        {
+          "name": "id",
+          "label": "Identificador",
+          "type": "uuid",
+          "options": {
+            "editable": false
+          }
+        },
+        {
+          "name": "title",
+          "label": "Título",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "code",
+          "label": "Código (L01, L02…)",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "label": "Categoría",
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "label": "Fecha narrativa para ordenar (AAAA, AAAA-MM o AAAA-MM-DD)",
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        {
+          "name": "label",
+          "label": "Fecha narrativa visible (puede ser aproximada)",
+          "type": "string"
+        },
+        {
+          "name": "place",
+          "label": "Lugar",
+          "type": "string"
+        },
+        {
+          "name": "cover",
+          "label": "Imagen de portada",
+          "type": "image"
+        },
+        {
+          "name": "body",
+          "label": "Texto completo (con párrafos)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "warning",
+          "label": "Advertencia de contenido",
+          "type": "text"
+        },
+        {
+          "name": "people",
+          "label": "Identificadores de personajes",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "alternate",
+          "label": "Canon alternativo",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "characters",
+      "label": "Personajes",
+      "type": "file",
+      "path": "data/characters.json",
+      "format": "json",
+      "list": true,
+      "fields": [
+        {
+          "name": "id",
+          "label": "Identificador único (ej.: min-jae)",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        {
+          "name": "name",
+          "label": "Nombre",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "photo",
+          "label": "Fotografía",
+          "type": "image"
+        },
+        {
+          "name": "bio",
+          "label": "Biografía",
+          "type": "text"
+        },
+        {
+          "name": "relations",
+          "label": "Relaciones",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "label": "Hitos biográficos",
+      "type": "file",
+      "path": "data/events.json",
+      "format": "json",
+      "list": true,
+      "fields": [
+        {
+          "name": "id",
+          "label": "Identificador",
+          "type": "uuid",
+          "options": {
+            "editable": false
+          }
+        },
+        {
+          "name": "title",
+          "label": "Acontecimiento",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "label": "Fecha para ordenar (AAAA, AAAA-MM o AAAA-MM-DD)",
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        {
+          "name": "label",
+          "label": "Fecha visible",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "label": "Descripción",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "label": "Apariencia y portada",
+      "type": "file",
+      "path": "data/settings.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tagline",
+          "label": "Subtítulo",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Presentación",
+          "type": "text"
+        },
+        {
+          "name": "cover",
+          "label": "Fotografía principal",
+          "type": "image"
+        },
+        {
+          "name": "paper",
+          "label": "Color de fondo (HEX)",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        {
+          "name": "ink",
+          "label": "Color de texto (HEX)",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        {
+          "name": "accent",
+          "label": "Color de acento (HEX)",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      ]
+    }
+  ]
+}
