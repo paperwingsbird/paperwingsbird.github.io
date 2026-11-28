@@ -60,19 +60,30 @@
         },
         {
           "name": "date",
-          "label": "Fecha narrativa aproximada (solo si no eliges fecha exacta: AAAA o AAAA-MM)",
+          "label": "Fecha narrativa aproximada (AAAA o AAAA-MM, solo si no hay fecha exacta)",
           "type": "string",
           "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
-        },
-        {
-          "name": "label",
-          "label": "Texto de fecha narrativa visible (opcional; ej. Invierno de 2011)",
-          "type": "string"
         },
         {
           "name": "place",
           "label": "Lugar",
           "type": "string"
+        },
+        {
+          "name": "storyTime",
+          "label": "Hora del relato (HH:MM, opcional)",
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        {
+          "name": "tags",
+          "label": "Hashtags (separados por ·)",
+          "type": "string"
+        },
+        {
+          "name": "wordCount",
+          "label": "Cantidad de palabras (opcional; vacío = cálculo automático)",
+          "type": "number"
         },
         {
           "name": "cover",
