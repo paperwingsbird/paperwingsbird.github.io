@@ -60,9 +60,16 @@
         },
         {
           "name": "date",
-          "label": "Fecha narrativa aproximada (AAAA o AAAA-MM, solo si no hay fecha exacta)",
-          "type": "string",
-          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          "label": "Fecha narrativa de referencia (opcional, si no hay fecha exacta)",
+          "type": "date",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "approximatePeriod",
+          "label": "Período narrativo aproximado (opcional, ej. julio de 2011 o 2011)",
+          "type": "string"
         },
         {
           "name": "place",
