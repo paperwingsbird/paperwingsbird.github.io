@@ -11,10 +11,9 @@
     {
       "name": "stories",
       "label": "Relatos publicados — guardar hace público el contenido",
-      "type": "file",
-      "path": "data/stories.json",
+      "type": "collection",
+      "path": "_data/relatos",
       "format": "json",
-      "list": true,
       "fields": [
         {
           "name": "id",
@@ -107,7 +106,32 @@
           "label": "Canon alternativo",
           "type": "boolean"
         }
-      ]
+      ],
+      "filename": "{year}-{month}-{day}-{hour}-{minute}-{second}-{primary}.json",
+      "view": {
+        "layout": "list",
+        "primary": "title",
+        "fields": [
+          "title",
+          "code",
+          "category",
+          "publicationDate"
+        ],
+        "sort": [
+          "publicationDate",
+          "title",
+          "exactStoryDate"
+        ],
+        "search": [
+          "title",
+          "code",
+          "category"
+        ],
+        "default": {
+          "sort": "publicationDate",
+          "order": "desc"
+        }
+      }
     },
     {
       "name": "characters",
