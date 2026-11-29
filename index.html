@@ -38,6 +38,24 @@ main:has(.hero){padding-top:24px}
 .latest-stories .grid>.empty{grid-column:1/-1}
 @media(max-width:900px){.latest-stories .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.latest-stories .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.latest-stories .tile h3{font-size:21px}.home-filters>*{flex:1 1 100%;width:100%}.latest-stories .tile .muted{font-size:11px}}
+
+/* Keep long hashtags readable without overlapping titles. */
+.entry{grid-template-columns:minmax(150px,23%) minmax(0,1fr) auto;gap:28px;padding-left:18px}
+.entry>span:first-child{min-width:0;overflow-wrap:anywhere;white-space:normal;line-height:1.5}
+.entry>div{min-width:0;overflow-wrap:anywhere}
+.year{padding-left:18px}
+@media(max-width:700px){
+.entry{grid-template-columns:minmax(90px,28%) minmax(0,1fr) auto;gap:14px;padding-left:10px}
+.entry>span:first-child{font-size:11px}
+.year{padding-left:10px}
+}
+@media(max-width:420px){
+.entry{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding-left:4px}
+.entry>span:first-child{grid-column:1/-1}
+.entry>div{grid-column:1}
+.entry>span:last-child{grid-column:2}
+.year{padding-left:4px}
+}
 </style></head><body><header><a class="brand" href="#">HSY.</a><span class="eyebrow">The literary archive</span><nav><a href="#archivo">Relatos</a><a href="#cronologia">Cronología</a><a href="#personajes">Personajes</a></nav><button id="theme" aria-label="Cambiar modo de lectura">◐</button></header><main id="app"></main><footer>HAN SEO-YOON — THE LITERARY ARCHIVE · UNIVERSO FICTICIO</footer>
 <script id="archive-data" type="application/json">{"settings": {"tagline": "Fragmentos de una vida.", "intro": "Una colección de memorias, silencios, afectos y pequeños instantes que componen su historia.", "cover": "", "paper": "#f6f3eb", "ink": "#303c32", "accent": "#69745f"}, "stories": [], "characters": [{"id": "seo-yoon", "name": "Han Seo-yoon", "bio": "Nació el 8 de septiembre de 2001. Su historia se desarrolla en Seúl.", "relations": "", "photo": ""}], "events": [{"id": "birth", "title": "Nacimiento de Han Seo-yoon", "date": "2001-09-08", "label": "8 de septiembre de 2001", "description": "Inicio de su historia."}]}</script>
 <script>
