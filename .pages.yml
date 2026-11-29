@@ -51,25 +51,13 @@
         },
         {
           "name": "exactStoryDate",
-          "label": "Fecha exacta del relato (opcional)",
+          "label": "Fecha del relato",
           "type": "date",
           "default": "",
           "options": {
             "format": "yyyy-MM-dd"
-          }
-        },
-        {
-          "name": "date",
-          "label": "Fecha narrativa de referencia (opcional, si no hay fecha exacta)",
-          "type": "date",
-          "options": {
-            "format": "yyyy-MM-dd"
-          }
-        },
-        {
-          "name": "approximatePeriod",
-          "label": "Período narrativo aproximado (opcional, ej. julio de 2011 o 2011)",
-          "type": "string"
+          },
+          "required": true
         },
         {
           "name": "place",
