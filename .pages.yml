@@ -49,6 +49,12 @@
           }
         },
         {
+          "name": "publicationTime",
+          "label": "Hora de publicación original (HH:MM, opcional; no se muestra en la web)",
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        {
           "name": "exactStoryDate",
           "label": "Fecha del relato",
           "type": "date",
@@ -115,12 +121,14 @@
           "title",
           "code",
           "category",
-          "publicationDate"
+          "publicationDate",
+          "publicationTime"
         ],
         "sort": [
           "publicationDate",
           "title",
-          "exactStoryDate"
+          "exactStoryDate",
+          "publicationTime"
         ],
         "search": [
           "title",
