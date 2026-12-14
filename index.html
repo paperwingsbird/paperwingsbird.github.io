@@ -104,19 +104,24 @@ function literaryHeader(s){
 function story(s){if(!s)return empty('Relato no disponible.');const nav=order==='canon'?chrono():pub().filter(x=>!!x.alternate===!!s.alternate),i=nav.findIndex(x=>x.id===s.id);return `<article class="reader"><a class="back" href="#${order==='canon'?'cronologia':'archivo'}">← Volver al archivo</a>${s.warning&&!allowed.has(s.id)?`<div class="notice"><h3>Advertencia de contenido</h3><p>${e(s.warning)}</p><button id="continue">Continuar leyendo</button></div>`:`<div class="filters"><button id="smaller">A−</button><button id="larger">A+</button><button id="share">Copiar enlace</button></div>${url(s.cover)?image(s.cover,s.title):''}${literaryHeader(s)}<div class="prose">${e(s.body)}</div><div class="split">${nav[i-1]?`<a href="${link(nav[i-1])}">← ${e(nav[i-1].title)}</a>`:'<span></span>'}${nav[i+1]?`<a href="${link(nav[i+1])}">${e(nav[i+1].title)} →</a>`:''}</div>`}</article>`}
 function character(c){return c?`<article class="reader"><a class="back" href="#personajes">← Personajes</a>${c.photo?image(c.photo,c.name):''}<h1>${e(c.name)}</h1><div class="prose">${e(c.bio)}</div><section class="section"><h3>Relaciones</h3><div class="prose">${e(c.relations)}</div></section><section class="section"><h3>Relatos asociados</h3>${pub().filter(s=>(s.people||[]).includes(c.id)).map(tile).join('')||empty('Todavía no hay relatos asociados.')}</section></article>`:empty('Personaje no disponible.')}
 function render(){const [route,id]=location.hash.slice(1).split('/');let mode='';if(route==='archivo'||route==='cronologia'||route==='alternativo'){mode=route==='cronologia'?'canon':route==='alternativo'?'alternate':'publication';root.innerHTML=archive(mode==='canon');if(mode==='alternate')root.querySelector('h2').textContent='Canon alternativo.';results(mode);for(const [el,key] of [['q','q'],['cat','category'],['person','person']])document.getElementById(el).oninput=ev=>{if(key==='q')q=ev.target.value;if(key==='category')category=ev.target.value;if(key==='person')person=ev.target.value;results(mode)};root.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>location.hash=b.dataset.route)}else if(route==='relato'){const s=stories().find(x=>x.id===decodeURIComponent(id||''));root.innerHTML=story(s);const b=document.getElementById('continue');if(b)b.onclick=()=>{allowed.add(s.id);render()};let size=15;root.style.setProperty('--reading',size+'px');for(const [k,n] of [['smaller',-1],['larger',1]]){const b=document.getElementById(k);if(b)b.onclick=()=>{size=Math.max(12,Math.min(30,size+n));root.style.setProperty('--reading',size+'px')}}const sh=document.getElementById('share');if(sh)sh.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);sh.textContent='Enlace copiado'}catch{prompt('Copia el enlace',location.href)}}}else if(route==='personajes'){root.innerHTML=`<div class="eyebrow">03 / The people</div><h2>Personajes.</h2><div class="grid">${D.characters.map(c=>`<a class="tile" href="#personaje/${encodeURIComponent(c.id)}">${image(c.photo,c.name)}<h3>${e(c.name)}</h3></a>`).join('')}</div>${D.characters.length?'':empty('Las fichas se incorporarán al archivo.')}`}else if(route==='personaje'){root.innerHTML=character(D.characters.find(x=>x.id===decodeURIComponent(id||'')))}else if(route==='universo'){location.replace('#archivo');return;}else {root.innerHTML=home();bindHome()}window.scrollTo(0,0)}async function loadArchive(){
-  try {
-    const names=['settings','stories-index','characters','events'];
-    const values=await Promise.all(names.map(async name=>{
-      const response=await fetch('./data/'+name+'.json',{cache:'no-cache'});
-      if(!response.ok)throw Error('No se pudo cargar '+name);
-      return response.json();
-    }));
-    Object.assign(S,values[0]);
-    D.stories=values[1].map(s=>({...s,date:s.exactStoryDate||s.date||''})); D.characters=values[2]; D.events=values[3];
-    palette(); render();
-  } catch(err) {
-    root.innerHTML=empty('No se pudo cargar el archivo. Recarga la página para volver a intentarlo.');
+  const raw='https://raw.githubusercontent.com/paperwingsbird/paperwingsbird.github.io/main/';
+  async function json(url){const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw Error(url+' HTTP '+response.status);return response.json()}
+  async function data(name){try{return await json('./data/'+name+'.json')}catch(err){return json(raw+'data/'+name+'.json')}}
+  async function storiesData(){
+    try{const list=await json('./data/stories-index.json');if(!Array.isArray(list)||!list.every(s=>s&&typeof s==='object'&&s.id))throw Error('Índice inválido');return list}
+    catch(err){
+      const files=await json('https://api.github.com/repos/paperwingsbird/paperwingsbird.github.io/contents/_data/relatos?ref=main');
+      if(!Array.isArray(files))throw Error('Listado inválido');
+      return Promise.all(files.filter(f=>f.type==='file'&&f.name.endsWith('.json')).map(f=>json(raw+'_data/relatos/'+encodeURIComponent(f.name))));
+    }
   }
+  const [settings,relatos,characters,events]=await Promise.allSettled([data('settings'),storiesData(),data('characters'),data('events')]);
+  if(settings.status==='fulfilled'&&settings.value)Object.assign(S,settings.value);
+  if(relatos.status==='fulfilled')D.stories=relatos.value.map(s=>({...s,date:s.exactStoryDate||s.date||''}));
+  if(characters.status==='fulfilled'&&Array.isArray(characters.value))D.characters=characters.value;
+  if(events.status==='fulfilled'&&Array.isArray(events.value))D.events=events.value;
+  try{palette();render();if(relatos.status==='rejected'){console.error(relatos.reason);root.insertAdjacentHTML('afterbegin',empty('No se pudieron cargar los relatos en este momento. Los archivos originales siguen en GitHub. Recarga para reintentar.'))}}
+  catch(err){console.error(err);root.innerHTML=empty('No se pudo mostrar el archivo. Recarga la página para volver a intentarlo.')}
 }
 window.addEventListener('hashchange',render);
 loadArchive();
