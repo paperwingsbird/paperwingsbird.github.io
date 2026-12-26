@@ -37,7 +37,16 @@
         {
           "name": "category",
           "label": "Categoría",
-          "type": "string"
+          "type": "select",
+          "options": {
+            "values": [
+              "Tablas",
+              "Andromeda",
+              "Lunam",
+              "Infinite Playlist"
+            ],
+            "placeholder": "Selecciona una categoría"
+          }
         },
         {
           "name": "publicationDate",
